@@ -1,0 +1,112 @@
+/* --- 4. MOBILE-FIRST STYLES (Default) --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header, main {
+    border: 5px #000 solid;
+    margin: 10px;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+/* Mobile Grid: 1 column, 10px gap */
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    border: 5px black solid;
+    border-radius: 5px;
+    background-color: white;
+    overflow: hidden;
+}
+
+figure img {
+    width: 100%;
+    display: block;
+}
+
+figcaption {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+}
+
+.button {
+    border: 2px solid #000;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: black;
+}
+
+/* --- 5. QUERY #1: TABLET VIEW (772px) --- */
+@media screen and (min-width: 772px) {
+    .container {
+        grid-template-columns: 1fr 1fr; /* Two column grid */
+    }
+
+    figure {
+        border-radius: 50%; /* Circular shape */
+        aspect-ratio: 1 / 1; /* Ensures circles stay round */
+    }
+
+    /* Last figure takes up both columns */
+    figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* --- 6. QUERY #2: LARGE SCREEN VIEW (992px) --- */
+@media screen and (min-width: 992px) {
+    .container {
+        grid-template-columns: 1fr 1fr 1fr; /* Three columns */
+    }
+
+    figure {
+        border-radius: 0; /* Remove border radius */
+    }
+
+    /* Every third figure takes up two columns */
+    figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* --- 7. QUERY #3: PREFERS-REDUCED-MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* Remove scroll behavior */
+    }
+}
+
+/* --- 8. QUERY #4: DARK COLOR SCHEME --- */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #222; /* Dark background */
+        color: #ffef96; /* Lighter/Yellow-ish font */
+        border-color: #000; /* Black border */
+    }
+}
